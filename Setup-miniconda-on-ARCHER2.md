@@ -30,6 +30,7 @@ conda activate pynemo3
 python setup.py build
 export PYTHONPATH=/work/n01/n01/$USER/miniconda3/envs/pynemo3/lib/python3.7/site-packages:$PYTHONPATH
 python setup.py install
+
 ```
 
 Verify it works:
