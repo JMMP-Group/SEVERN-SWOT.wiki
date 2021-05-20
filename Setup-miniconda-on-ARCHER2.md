@@ -36,3 +36,31 @@ python setup.py install
 Verify it works:
 ``pynemo -h``
 
+
+
+----
+
+
+----
+
+Install PyNEMO (master branch)
+```
+cd /work/n01/n01/$USER
+git clone https://github.com/NOC-MSM/PyNEMO.git
+
+cd PyNEMO
+git checkout master
+conda env create -f pynemo_37.yml
+conda activate pynemo3_master
+
+ # Build and install pynemo
+#export JAVA_HOME=/usr/lib64/jvm/java  # Already set
+
+python setup.py build
+export PYTHONPATH=/work/n01/n01/$USER/miniconda3/envs/pynemo3_master/lib/python3.7/site-packages:$PYTHONPATH
+python setup.py install
+
+```
+
+Verify it works:
+``pynemo -h``
