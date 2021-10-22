@@ -4,4 +4,6 @@ Even for a simulation is frozen boundaries, you need a coordinates.bdy.nc file (
 
 Workflow:
 
-1) Install PyNEMO
+1) Install PyNEMO 
+[here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-setting-up-PyNEMO-on-ARCHER2#notes-setting-up-pynemo-on-archer2)
+https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-setting-up-PyNEMO-on-ARCHER2#notes-setting-up-pynemo-on-archer2
