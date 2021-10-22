@@ -9,7 +9,7 @@ instructions
 [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-setting-up-PyNEMO-on-ARCHER2#notes-setting-up-pynemo-on-archer2)
 
 ### 2) Prepare data inputs
-Transfer all files you need (they are on /projectsa in this case we are transferring them from livljobs*)
+Transfer all files (parent tides files, parent coordinates and mask files) you need (they are on /projectsa in this case we are transferring them from livljobs*)
 
 pippo
 
@@ -52,4 +52,55 @@ for i in range(ny):
 dset.variables['mask'][248::,0:20] = 0 # Mask out rogue 'lake'.
 dset.close()
 exit()
+```
+
+
+### 3. Prepare PyNEMO files
+
+The ``namelist*.bdy`` drives PyNEMO and
+has input files which point to the data sources `sn_src_hgr`, `sn_src_zgr`, `sn_src_msk`. These source files are the parent files for the (non-harmonic) time varying boundaries. Even if only tides are being generated these need to be specified and real because their presence is checked before running the tide bit of code.
+
+The ``ncml`` files remap some variable names in the source and destination files.
+
+``
+cd /work/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+``
+
+Copy the NCML files that control the output:
+```
+cp -r /work/$USER/PyNEMO/pynemo/output_NCML .
+```
+
+```
+Modify ```namelist_FES2014.bdy``` so that it points to the files in ```projectsa/NEMO```
+```
+   sn_src_hgr = '/projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/coordinates.nc'   !  parent /grid/
+   sn_src_zgr = 'inputs_src_zgr.ncml'   !  parent
+   sn_dst_hgr = '../DOMAIN/domain_cfg.nc'  ! child
+   sn_dst_zgr = 'inputs_dst.ncml' ! rename output variables
+   sn_src_msk = '/projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask.nc'      ! parent
+   sn_bathy   = '../DOMAIN/bathy_meter.nc'        ! child
+```
+Change also ```sn_src_dir``` year in ```namelist_FES14.bdy``` so that it is consistent with ```nn_year_000``` and ```nn_year_end```     
+```sn_src_dir = './NCML/CMEMS_2005.ncml' ```
+
+_NOTE This ncml files should be consistent with the dates of the run, so we need to include 2013-2014_
+
+### 4) Run PyNEMO
+
+Run (in conda:env pynemo3):
+```
+mkdir OUTPUT
+pynemo -s namelist_FES14.bdy
+```
+
+This creates files in `OUTPUT`:
+```
+coordinates.bdy.nc
+SEVERN_FES14_bdytide_M2_grd_U.nc
+SEVERN_FES14_bdytide_M2_grd_V.nc
+SEVERN_FES14_bdytide_M2_grd_Z.nc
+SEVERN_FES14_bdytide_S2_grd_U.nc
+SEVERN_FES14_bdytide_S2_grd_V.nc
+SEVERN_FES14_bdytide_S2_grd_Z.nc
 ```
