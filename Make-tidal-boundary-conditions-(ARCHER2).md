@@ -11,7 +11,7 @@ instructions
 ### 2) Prepare data inputs
 Transfer all files (parent tides files, parent coordinates and mask files) you need (they are on /projectsa in this case we are transferring them from livljobs*)
 
-scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/s2.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_Z.nc
+`scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/s2.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_Z.nc`
 
 `scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/s2.nc      $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_V.nc`
 
