@@ -88,20 +88,15 @@ Copy the NCML files that control the output:
 cp -r /work/$USER/PyNEMO/pynemo/output_NCML .
 ```
 
-```
-Modify ```namelist_FES2014.bdy``` so that it points to the files in ```projectsa/NEMO```
-```
-   sn_src_hgr = '/projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/coordinates.nc'   !  parent /grid/
-   sn_src_zgr = 'inputs_src_zgr.ncml'   !  parent
-   sn_dst_hgr = '../DOMAIN/domain_cfg.nc'  ! child
-   sn_dst_zgr = 'inputs_dst.ncml' ! rename output variables
-   sn_src_msk = '/projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask.nc'      ! parent
-   sn_bathy   = '../DOMAIN/bathy_meter.nc'        ! child
-```
+
+Modify ```namelist_FES2014.bdy``` so that it points to the correct files: 
+
+```namelist_FES2014.bdy```
+
 Change also ```sn_src_dir``` year in ```namelist_FES14.bdy``` so that it is consistent with ```nn_year_000``` and ```nn_year_end```     
 ```sn_src_dir = './NCML/CMEMS_2005.ncml' ```
 
-_NOTE This ncml files should be consistent with the dates of the run, so we need to include 2013-2014_
+_NOTE Open the ncml file and change the paths . The year should be consistent with the dates of the run, so we need to include 2013-2014_
 
 ### 4) Run PyNEMO
 
