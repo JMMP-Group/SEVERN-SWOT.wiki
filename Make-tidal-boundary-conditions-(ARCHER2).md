@@ -91,12 +91,34 @@ cp -r /work/$USER/PyNEMO/pynemo/output_NCML .
 
 Modify ```namelist_FES2014.bdy``` so that it points to the correct files: 
 
-```namelist_FES2014.bdy```
+```
+!------------------------------------------------------------------------------
+!  grid information
+!------------------------------------------------------------------------------
+  sn_src_hgr = '/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/coordinates_AMM15.nc'   !  parent /grid/
+   sn_src_zgr = 'inputs_src_zgr.ncml'   !  parent
+   sn_dst_hgr = '../DOMAIN/domain_cfg.nc'  ! child
+   sn_dst_zgr = 'inputs_dst.ncml' ! rename output variables
+   sn_src_msk = '/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/amm15_mask_forSBCinterpolation.nc'       ! parent
+   !sn_bathy   = 'inputs_dst_bath.ncml'        ! child
+   sn_bathy   = '../DOMAIN/bathy_meter.nc'        ! child
+```
 
 Change also ```sn_src_dir``` year in ```namelist_FES14.bdy``` so that it is consistent with ```nn_year_000``` and ```nn_year_end```     
 ```sn_src_dir = './NCML/CMEMS_2005.ncml' ```
 
 _NOTE Open the ncml file and change the paths . The year should be consistent with the dates of the run, so we need to include 2013-2014_
+```
+  <aggregation type="joinExisting" dimName="time" >
+                <scan location="/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/CMEMS_DATA/2005/"  regExp=".*download.nc$" />
+        </aggregation>
+     </netcdf>
+     <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+        <aggregation type="joinExisting" dimName="time" >
+           <scan location="/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/UV_components/2005/"  regExp=".*download_UV.nc$" />
+        </aggregation>
+```
+
 
 ### 4) Run PyNEMO
 
