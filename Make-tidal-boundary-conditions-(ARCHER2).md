@@ -9,14 +9,10 @@ instructions
 [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-setting-up-PyNEMO-on-ARCHER2#notes-setting-up-pynemo-on-archer2)
 
 ### 2) Prepare data inputs
-Transfer all files you need (they are on /projectsa in this case we are transferring them from livljobs*)### 2) Prepare data inputs
+Transfer all files you need (they are on /projectsa in this case we are transferring them from livljobs*)
 
 pippo
 
-
-```
-  cd /work/$USER/SEVERN-SWOT/BUILD_CFG/DOMAIN
-```
 
 Need to create a mask file. The mask variable takes values (-1 mask, 1 wet/active domain, 0 land). Need to
 only mask a single point around the edge since the rimwidth is considered to be
