@@ -11,7 +11,18 @@ instructions
 ### 2) Prepare data inputs
 Transfer all files (parent tides files, parent coordinates and mask files) you need (they are on /projectsa in this case we are transferring them from livljobs*)
 
-pippo
+scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/s2.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_Z.nc
+`scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/s2.nc      $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_V.nc`
+`scp /projectsa/NEMO/Forcing/FES2014/eastward_velocity/s2.nc      $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_U.nc`
+
+`scp /scratch/thopri/FES/grid_fes.nc $USER@login-4c.archer2.ac.uk:///work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/grid_fes.nc`
+`scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_subdomain_coordinates.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/`
+`scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/TEST_pynemo3/inputs_src_zgr.ncml $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/`
+`scp /projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS`
+`scp /projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask_forSBCinterpolation.nc $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS`
+`scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_data/2005/ $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS`
+`scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/UV_components/2005/ $USER@login-4c.archer2.ac.uk://work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/UV_components`
+
 
 
 Need to create a mask file. The mask variable takes values (-1 mask, 1 wet/active domain, 0 land). Need to
