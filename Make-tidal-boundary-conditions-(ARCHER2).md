@@ -104,10 +104,12 @@ Modify ```namelist_FES2014.bdy``` so that it points to the correct files:
    sn_bathy   = '../DOMAIN/bathy_meter.nc'        ! child
 ```
 
-Change also ```sn_src_dir``` year in ```namelist_FES14.bdy``` so that it is consistent with ```nn_year_000``` and ```nn_year_end```     
+Change also ```sn_src_dir``` year in ```namelist_FES14.bdy``` so that it is consistent with ```nn_year_000``` and ```nn_year_end```   
+  
 ```sn_src_dir = './NCML/CMEMS_2005.ncml' ```
 
-_NOTE Open the ncml file and change the paths . The year should be consistent with the dates of the run, so we need to include 2013-2014_
+_NOTE Open the ncml file and change the paths . The year should be consistent with the dates of the run. 
+
 ```
   <aggregation type="joinExisting" dimName="time" >
                 <scan location="/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/CMEMS_DATA/2005/"  regExp=".*download.nc$" />
