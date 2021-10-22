@@ -9,7 +9,8 @@ instructions
 [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-setting-up-PyNEMO-on-ARCHER2#notes-setting-up-pynemo-on-archer2)
 
 ### 2) Prepare data inputs
-Transfer all files (parent tides files, parent coordinates and mask files) you need (they are on /projectsa in this case we are transferring them from livljobs*)
+Transfer all files needed (parent tides files, parent coordinates and mask files)
+We have them /projectsa in this case and we are transferring them from livljobs*)
 
 ```
 scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/m2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_Z.nc
