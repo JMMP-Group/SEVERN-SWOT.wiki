@@ -1,0 +1,5 @@
+There are several quirks on the boundary condition generation that are not quite right: 
+when in archer2 we probably need to submit as batch file and on full cabinet (conditions so far are for (4c) archer but if more than 2 tidal constituents it drains archer2 and so job is killed)
+vertical coordinates should be consistent with the ones of the domain file for which you create the boundary conditions- they're not in the recipes that uses z and not signma. 
+Dates are also inconsistent
+The ncml files (in ncml folder) should be updated to point the correct files for T,S,U,V and the new grid that the data correspond to (i.e. the coordinate file of the data, the severn). There is also a coordinate file for the parent model that we extract the boundaries (the amm15, and that in the relocatable points to the south east Asia, i think coordinates in namelist should also be updated) that should be the same as in the data we take the boundaries (amm15). these are in the namelist as sn_src_zgr and sn_src_hgr (i'm not sure whether the mask is needed or not) and sn_src_dir.
