@@ -13,21 +13,21 @@ Transfer all files needed (parent tides files, parent coordinates and mask files
 We have them /projectsa in this case and we are transferring them from livljobs*)
 
 ```
-scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/m2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_Z.nc
-scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/m2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_V.nc
-scp /projectsa/NEMO/Forcing/FES2014/eastward_velocity/m2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_U.nc
-scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/s2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_Z.nc
-scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/s2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_V.nc
-scp /projectsa/NEMO/Forcing/FES2014/eastward_velocity/s2.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_U.nc
-scp /scratch/thopri/FES/grid_fes.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/grid_fes.nc
+scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/m2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_Z.nc
+scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/m2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_V.nc
+scp /projectsa/NEMO/Forcing/FES2014/eastward_velocity/m2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/M2_U.nc
+scp /projectsa/NEMO/Forcing/FES2014/ocean_tide_extrapolated/s2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_Z.nc
+scp /projectsa/NEMO/Forcing/FES2014/northward_velocity/s2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_V.nc
+scp /projectsa/NEMO/Forcing/FES2014/eastward_velocity/s2.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/S2_U.nc
+scp /scratch/thopri/FES/grid_fes.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/FES2014/grid_fes.nc
 
-scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_subdomain_coordinates.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
-scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/TEST_pynemo3/inputs_src_zgr.ncml $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_subdomain_coordinates.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+scp /projectsa/accord/SANH_jenjar/CMEMS_SANH/TEST_pynemo3/inputs_src_zgr.ncml $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
 
-scp /projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask_forSBCinterpolation.nc $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS
+scp /projectsa/NEMO/nibrun/ARCHER_DATA/INPUTS/AMM15/amm15_mask_forSBCinterpolation.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS
 
-scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_data/2005/ $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS
-scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/UV_components/2005/ $USER@login-4c.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS/UV_components
+scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/CMEMS_data/2005/ $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS
+scp -r /projectsa/accord/SANH_jenjar/CMEMS_SANH/UV_components/2005/ $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS/UV_components
 ```
 
 
@@ -43,8 +43,8 @@ Maked the entire boundary "land=0", except for the wet bits along the southern b
 which are "mask=-1"::
 
 ```
-  cd /work/$USER/SEVERN-SWOT/BUILD_CFG/DOMAIN/
-  module load nco/gcc/4.4.2.ncwa
+  cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/DOMAIN/
+  module load nco
   rm -f bdy_mask.nc tmp[12].nc
   ncks -v top_level domain_cfg.nc tmp1.nc
   ncrename -h -v top_level,mask tmp1.nc tmp2.nc
@@ -81,12 +81,12 @@ has input files which point to the data sources `sn_src_hgr`, `sn_src_zgr`, `sn_
 The ``ncml`` files remap some variable names in the source and destination files.
 
 ``
-cd /work/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
 ``
 
 Copy the NCML files that control the output:
 ```
-cp -r /work/$USER/PyNEMO/pynemo/output_NCML .
+cp -r /work/n01/n01/$USER/PyNEMO/pynemo/output_NCML .
 ```
 
 
