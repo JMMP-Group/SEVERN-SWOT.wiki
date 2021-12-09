@@ -141,3 +141,19 @@ SEVERN_FES14_bdytide_S2_grd_U.nc
 SEVERN_FES14_bdytide_S2_grd_V.nc
 SEVERN_FES14_bdytide_S2_grd_Z.nc
 ```
+
+### 5) Make sure any output is where it is supposed to end up
+
+Rename and move files (names are not quite what will be expected `*grid_[UVT].nc`)
+```
+mv SEVERN_FES14_bdytide_M2_grd_U.nc SEVERN_FES14_bdytide_M2_grid_U.nc
+mv SEVERN_FES14_bdytide_S2_grd_U.nc SEVERN_FES14_bdytide_S2_grid_U.nc
+mv SEVERN_FES14_bdytide_M2_grd_V.nc SEVERN_FES14_bdytide_M2_grid_V.nc
+mv SEVERN_FES14_bdytide_S2_grd_V.nc SEVERN_FES14_bdytide_S2_grid_V.nc
+mv SEVERN_FES14_bdytide_M2_grd_Z.nc SEVERN_FES14_bdytide_M2_grid_T.nc
+mv SEVERN_FES14_bdytide_S2_grd_Z.nc SEVERN_FES14_bdytide_S2_grid_T.nc
+
+cp OUTPUT/SEVERN_FES14_bdy* /work/n01/n01/$USER/SEVERN-SWOT/INPUTS/TIDES/.
+cp OUTPUT/coordinates.bdy.nc /work/n01/n01/$USER/SEVERN-SWOT/INPUTS/OBC/.
+```
+
