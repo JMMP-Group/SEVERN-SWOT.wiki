@@ -46,12 +46,12 @@ which are "mask=-1"::
   cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/DOMAIN/
   module load nco
   rm -f bdy_mask.nc tmp[12].nc
-  ncks -v top_level domain_cfg.nc tmp1.nc
+  ncks -v top_level domain_cfg.nc tmp1.nc #it might be domain_cfg_$REPO.nc
   ncrename -h -v top_level,mask tmp1.nc tmp2.nc
   ncwa -a t tmp2.nc bdy_mask.nc
   rm -f tmp[12].nc
 ```
-Then in python edit the westward boundary value only::
+Then in python edit the westward boundary value only #micdom temporary note: netCDF4 not available use PyNEMO environment (conda activate pynemo3)::
 ``
 python
 ``
@@ -98,7 +98,7 @@ Modify ```namelist_FES2014.bdy``` so that it points to the correct files:
 !------------------------------------------------------------------------------
   sn_src_hgr = '/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/coordinates_AMM15.nc'   !  parent /grid/
    sn_src_zgr = 'inputs_src_zgr.ncml'   !  parent
-   sn_dst_hgr = '../DOMAIN/domain_cfg.nc'  ! child
+   sn_dst_hgr = '../DOMAIN/domain_cfg.nc'  ! child #it might be domain_cfg_$REPO.nc
    sn_dst_zgr = 'inputs_dst.ncml' ! rename output variables
    sn_src_msk = '/work/n01/n01/micdom/SEVERN-SWOT/DOWNLOADS/amm15_mask_forSBCinterpolation.nc'       ! parent
    !sn_bathy   = 'inputs_dst_bath.ncml'        ! child
@@ -125,8 +125,8 @@ _NOTE Open the ncml file and change the paths . The year should be consistent wi
 
 ### 4) Run PyNEMO
 
-Run (in conda:env pynemo3):
 ```
+conda activate pynemo3:
 mkdir OUTPUT
 pynemo -s namelist_FES14.bdy
 ```
