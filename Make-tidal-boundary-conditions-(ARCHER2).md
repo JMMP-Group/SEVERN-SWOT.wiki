@@ -142,6 +142,25 @@ SEVERN_FES14_bdytide_S2_grd_V.nc
 SEVERN_FES14_bdytide_S2_grd_Z.nc
 ```
 
+if the number of constituents to be created is more than two, is advisable to run PyNEMO as a job, using a slurm script like this:
+
+``#!/bin/bash``
+``#SBATCH --job-name=pynemo``
+``#SBATCH --time=00:10:00``
+``#SBATCH --nodes=1``
+``#SBATCH --ntasks=3``
+``#SBATCH --account=n01-ACCORD``
+``#SBATCH --partition=serial``
+``#SBATCH --qos=serial``
+
+# Setup the job environment (this module needs to be loaded before any other modules)
+source ~/.bashrc
+conda activate pynemo3
+cd /work/n01/n01/$USER/SEVERN-SWOT/BUILD_CFG/OPEN_BOUNDARIES/
+pynemo -s namelist_FES14.bdy
+~                                  
+
+
 ### 5) Make sure any output is where it is supposed to end up
 
 Rename and move files (names are not quite what will be expected `*grid_[UVT].nc`)
