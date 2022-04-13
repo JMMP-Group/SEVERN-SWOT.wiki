@@ -1,3 +1,6 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
 
 ### Obtain wikidoc code
 
@@ -142,7 +145,7 @@ WIKIDOC TOCXSL -->
 
 ### Add a HTML header to each page
 
-Edit each wiki page, adding 
+Edit each wiki page, adding
 
 ```
 <!-- WIKIDOC PDFONLY
@@ -158,7 +161,7 @@ In a python environment execute the following. (I used python=3.8 but think it w
 ```
 python wikidoc.py <path-to-wkhtmltopdf> <path-to-wiki-repo>
 ```
-E.g. 
+E.g.
 ```
 python wikidoc.py /usr/local/bin/wkhtmltopdf ~/GitHub/SEVERN-SWOT.wiki
 ```
