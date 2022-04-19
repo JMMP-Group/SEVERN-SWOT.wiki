@@ -156,7 +156,7 @@ to the top of each page so that the file name is included as the page header
 
 ### Compile pdf
 
-In a python environment execute the following. (I used python=3.8 but think it was an otherwise vanilla conda environment. E.g. `conda create --name wikidoc_env python=3.8`. Then `activate wikidoc_env`).
+In a python environment execute the following. (I used python=3.8 but think it was an otherwise vanilla conda environment. E.g. `conda create --name wikidoc_env python=3.8`. Then `activate wikidoc_env`). Then from within the `wikidoc` repo directory:
 
 ```
 python wikidoc.py <path-to-wkhtmltopdf> <path-to-wiki-repo>
