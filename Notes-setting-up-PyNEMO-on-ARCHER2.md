@@ -12,7 +12,8 @@ chmod u+x Miniconda3-latest-Linux-x86_64.sh
 Install in `/work/n01/n01/$USER/miniconda3` when prompted.
 
 Allow it to modify ``PYTHONPATH`` in ``.bashrc``
-Close and open shell
+
+Close and open shell (do it!)
 
 ----
 
