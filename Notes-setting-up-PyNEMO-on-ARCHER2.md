@@ -16,7 +16,7 @@ Close and open shell
 
 ----
 
-Install PyNEMO
+Install PyNEMO (to be skipped IMMERSE branch is not update, go to the next section and install the master branch)
 ```
 cd /work/n01/n01/$USER
 git clone https://github.com/NOC-MSM/PyNEMO.git
