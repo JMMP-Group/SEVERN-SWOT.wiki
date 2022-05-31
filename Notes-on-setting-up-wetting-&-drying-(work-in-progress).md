@@ -4,16 +4,12 @@ be copied to 'DOWNLOADS' for pre processing. E.g.
 ```
 scp gebco_2020_n51.8_s50.1_w-6.9_e-2.0.nc $USER@login.archer2.ac.uk:/work/n01/n01/$USER/SEVERN-SWOT/DOWNLOADS/.
 ```
-Then using convenient relabeling
 
-``export BATHYFILE=gebco_2020_n51.8_s50.1_w-6.9_e-2.0.nc``
-
-Process the bathymetry in DOWNLOADS. 
-
-Modify the 'elevation' variable such that water depths are positive; **land points are -9999.99**:
+Process the bathymetry in DOWNLOADS: modify the 'elevation' variable such that water depths are positive; **land points are -9999.99**:
 ```
 module load nco/5.0.5
 module load libfabric/1.11.0.4.71
+export BATHYFILE=gebco_2020_n51.8_s50.1_w-6.9_e-2.0.nc
 ncap2 -s 'where(elevation > 0) elevation=9999.99' $BATHYFILE tmp.nc
 ncflint --fix_rec_crd -w -1.0,0.0 tmp.nc tmp.nc gebco_in.nc
 ```
@@ -51,7 +47,6 @@ If happy relabel and copy to `BUILD_CFG/DOMAIN` location (as required in script:
 ``
 cp fixed_bathy.nc $WDIR/BUILD_CFG/DOMAIN/gebco_in.nc
 ``
-
 
 Then in SCRIPTS run:
 
