@@ -83,7 +83,7 @@ IF( ln_sco .OR. ln_mes ) THEN             ! s-coordinate: store grid stiffness r
 ENDIF
 ```
 
-I was not managing to compile with your domzgr.F90, so what I did is adding in mine the rimwidth modification bit...
+I was not managing to compile with the given domzgr.F90, so what I did is adding in mine the rimwidth modification bit...
 
 ```
 ! CEOD
