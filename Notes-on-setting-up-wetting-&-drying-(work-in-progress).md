@@ -11,10 +11,11 @@ Then using convenient relabeling
 Process the bathymetry in DOWNLOADS. Modify the 'elevation' variable such that water depths are positive; land points are -9999.99
 ```
 module load nco/5.0.5
-module load libfabric/1.11.0.4.71``
+module load libfabric/1.11.0.4.71
 ncap2 -s 'where(elevation > 0) elevation=9999.99' $BATHYFILE tmp.nc
 ncflint --fix_rec_crd -w -1.0,0.0 tmp.nc tmp.nc gebco_in.nc
-``
+```
+
 Then block out areas of water that you don't want to simulate in python.
 1st Make a copy for editing:
 
