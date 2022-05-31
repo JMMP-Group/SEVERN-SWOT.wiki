@@ -52,8 +52,20 @@ Then in SCRIPTS run:
 
 ``` . ./make_bathymetry_from_gebco.sh```
 
-
-
+_Things I'm trying_
+_in $DOMAIN_
+```
+module load nco/5.0.5
+ncap2 -s 'Bathymetry(0,0)=-9999.99' bathy_meter.nc bathy_meter.nc -O
+ncap2 -s 'Bathymetry(105:116,108:117)=-9999.99' bathy_meter.nc bathy_meter.nc -O
+ncap2 -s 'Bathymetry(225:255,321:341)=-9999.99' bathy_meter.nc bathy_meter.nc -O
+ncap2 -s 'Bathymetry(249:263,0:20)=-9999.99' bathy_meter.nc bathy_meter.nc -O
+ncap2 -s 'Bathymetry(105:115,105:115)=-9999.99' bathy_meter.nc bathy_meter.nc -O
+```
+_from Jason's code_
+```
+mv usrdef_istate.F90 MY_SRC/usrdef_istate.F90_constTS
+```
 ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad in with the modified .f90 tools routine. It is saved in my $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are listed at the bottom of this page). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, check that the copy is uncommented and then in SCRIPTS run: 
