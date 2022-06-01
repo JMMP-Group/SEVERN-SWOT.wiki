@@ -1,4 +1,9 @@
 ### Recreate bathy file with -9999.99 to land: 
+In $DOMAIN
+`ncap2 -s 'where(Bathymetry == 0) Bathymetry=-9999.99' bathy_meter.nc tmp1.nc`
+`mv tmp1.nc bathy_meter.nc`
+
+
 This step requires some pre-processing of a bathymetry file, downloaded from GEBCO. The region downloaded should
 be copied to 'DOWNLOADS' for pre processing. E.g.
 ```
