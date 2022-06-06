@@ -7,9 +7,9 @@ In $DOMAIN
 
 _Things I'm trying_
 _from Jason's code [??]_ 
-```
-mv usrdef_istate.F90 MY_SRC/usrdef_istate.F90_constTS
-```
+I'm using `usrdef_istate.F90` from Jason's code in MY_SRC
+(https://github.com/NOC-MSM/GCOMS1k/blob/master/MY_SRC_v4.0.4/usrdef_istate.F90)[](https://github.com/NOC-MSM/GCOMS1k/tree/master/MY_SRC_v4.0.4)
+
 ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad in with the modified .f90 tools routine. It is saved in my $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are listed at the bottom of this page). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, check that the copy is uncommented and then in SCRIPTS run: 
