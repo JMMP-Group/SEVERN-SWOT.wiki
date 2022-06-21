@@ -67,8 +67,9 @@ The comment _!to be accounted for in istate in the actual model and bdys etc._ m
 Jason's code the `usrdef_istate.F90` in MY_SRC
 (https://github.com/NOC-MSM/GCOMS1k/blob/master/MY_SRC_v4.0.4/usrdef_istate.F90)
 
-*** Create new bathy from EMODNET
-conda install -c conda-forge iris
+### Create new bathy from EMODNET
+``conda install -c conda-forge iris
 pip install dask
-pip install xarray
-python MAKE_EMODNET_CUBE.py -i ../DOWNLOADS/ -o ../DOWNLOADS/
+pip install xarray``
+
+``python MAKE_EMODNET_CUBE.py -i ../DOWNLOADS/ -o ../DOWNLOADS/``
