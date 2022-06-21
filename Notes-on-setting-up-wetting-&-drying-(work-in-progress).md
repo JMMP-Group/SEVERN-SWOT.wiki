@@ -75,3 +75,7 @@ pip install xarray
 ```
 
 ```python MAKE_EMODNET_CUBE.py -i ../DOWNLOADS/ -o ../DOWNLOADS/```
+```ncks -d grid_longitude,700,900 -d grid_latitude,350,500 AMM15_ROTATED_CS.nc Severn2.nc```
+
+```python EMODNET_AMM15_CUBE.py -a /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/Severn2.nc -c /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/ -o ./```
+
