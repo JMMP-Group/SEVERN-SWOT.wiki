@@ -69,7 +69,9 @@ Jason's code the `usrdef_istate.F90` in MY_SRC
 
 ### Create new bathy from EMODNET
 ``conda install -c conda-forge iris
+
 pip install dask
+
 pip install xarray``
 
 ``python MAKE_EMODNET_CUBE.py -i ../DOWNLOADS/ -o ../DOWNLOADS/``
