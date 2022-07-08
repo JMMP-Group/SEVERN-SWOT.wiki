@@ -1,4 +1,4 @@
-### Recreate bathy file with -9999.99 to land: 
+### Recreate bathy file with -9999.99 to land (with previously created GEBCO bathy): 
 In $DOMAIN
 `ncap2 -s 'where(Bathymetry == 0) Bathymetry=-9999.99' bathy_meter.nc tmp1.nc`
 
@@ -7,9 +7,10 @@ In $DOMAIN
 ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad in with the modified .f90 tools routine. It is saved in my $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are listed at the bottom of this page). 
 I have modified the make_tools.sh to add a copy of the modified routines before compiling the tools, check that the copy is uncommented and then in SCRIPTS run: 
-`. ./make_tools.sh `
+`. ./make_tools_wad.sh `
 
-Then move into $DOMAIN, I have modified the namelist_cfg to include the changes specified here: [https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki](https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki), check the changes are there, then in SCRIPTS run:
+Then move into $DOMAIN, I have modified the namelist_cfg to include the changes specified here: [https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki](https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki), check the changes are there, **I'm using rn_rdt=41.0**
+Then in SCRIPTS run:
 
 `. ./make_domain_cfg.sh`
 
@@ -79,3 +80,12 @@ pip install xarray
 
 ```python EMODNET_AMM15_CUBE.py -a /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/Severn2.nc -c /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/ -o ./```
 
+Alternative: 
+- create a bathymetry in Matlab (interpolation and smoothing)
+- transfer to ARCHER2
+```ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc```
+```mv tmp.nc ../BUILD_CFG/DOMAIN/bathy_meter.nc```
+```cd SCRIPTS/```
+```. ./make_domain_cfg.sh```
+```cd SCRIPTS/```
+```. ./run_barotropicTide_WAD.sh```
