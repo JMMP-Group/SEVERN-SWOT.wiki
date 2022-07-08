@@ -83,11 +83,16 @@ pip install xarray
 ```python EMODNET_AMM15_CUBE.py -a /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/Severn2.nc -c /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/ -o ./```
 
 Alternative: 
-- create a bathymetry in Matlab (interpolation and smoothing)
+- create the EMODNET bathymetry in Matlab on livljobs (interpolation and smoothing)
 - transfer to ARCHER2
 ```ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc```
+
 ```mv tmp.nc ../BUILD_CFG/DOMAIN/bathy_meter.nc```
+
 ```cd SCRIPTS/```
+
 ```. ./make_domain_cfg.sh```
+
 ```cd SCRIPTS/```
+
 ```. ./run_barotropicTide_WAD.sh```
