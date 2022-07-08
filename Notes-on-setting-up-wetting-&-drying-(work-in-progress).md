@@ -11,7 +11,8 @@ I have modified the make_tools.sh to add a copy of the modified routines before 
 `. ./make_tools_wad.sh `
 
 Then move into $DOMAIN, I have modified the namelist_cfg to include the changes specified here: [https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki](https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki), check the changes are there, **I'm using rn_rdt=41.0**
-Then in SCRIPTS run:
+
+In SCRIPTS run:
 
 `. ./make_domain_cfg.sh`
 
