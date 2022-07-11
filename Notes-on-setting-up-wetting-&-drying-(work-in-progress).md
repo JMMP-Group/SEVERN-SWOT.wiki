@@ -1,4 +1,4 @@
-### Follow the steps in [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS)
+Follow the steps in [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS)
 and in [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file)
 up to the creation of the coordinates files. You could also follow the bathymetry creation steps as a test and if you wish to use the GEBCO bathymetry. 
 However, for wetting & drying we are moving to the EMODnet bathymetry. 
