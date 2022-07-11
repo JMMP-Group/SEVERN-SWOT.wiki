@@ -1,10 +1,12 @@
 Follow the steps in [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS)
 and in [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file)
-up to the creation of the coordinates files. You could also follow the bathymetry creation steps as a test and if you wish to use the GEBCO bathymetry. 
-However, for wetting & drying we are moving to the EMODnet bathymetry. 
+up to the creation of the coordinates files. 
 
-### Recreate bathy file with -9999.99 to land (with previously created GEBCO bathy): 
-In $DOMAIN
+For wetting & drying we recommend using the EMODnet bathymetry as detailed in this page.
+However, you could also follow the bathymetry creation steps  as a test or if you wish to use the GEBCO bathymetry. 
+To use the bathymetry previously created following the steps here [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file), you then need to change the land values to -9999.99
+
+In $DOMAIN:
 `ncap2 -s 'where(Bathymetry == 0) Bathymetry=-9999.99' bathy_meter.nc tmp1.nc`
 
 `mv tmp1.nc bathy_meter.nc`
