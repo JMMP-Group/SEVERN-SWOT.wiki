@@ -19,7 +19,7 @@ In $DOMAIN:
 
 For wetting & drying we recommend using the EMODnet bathymetry. 
 This process is not tidy yet: 
-- transfer the GEBCO bathy file (this serves only as a template) to one of the livljobs servers, together with the EMODnet bathymetry file downloaded from the EMODnet website.  
+- transfer the GEBCO bathy file (this serves only as a template) to one of the livljobs servers, together with the EMODnet bathymetry file downloaded from the [EMODnet website](https://portal.emodnet-bathymetry.eu/).  
 - perform in Matlab an interpolation, smoothing and an ad hoc masking. 
 - (TO BE DONE - correction for LAT)
 - transfer back the bathymetry file to ARCHER2 in DOWNLOADS.
