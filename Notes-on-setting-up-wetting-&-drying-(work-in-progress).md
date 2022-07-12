@@ -106,8 +106,8 @@ I was not managing to compile with the given domzgr.F90, so what I did is adding
 ### My modifications to the code for the initial conditions in MY_SRC
 Just for clarity, these modifications are included in the WAD branch. 
 
-The comment _!to be accounted for in istate in the actual model and bdys etc._ made me thinking a piece of code for the initial conditions was missing and I've copied it from: 
-Jason's code the `usrdef_istate.F90` in MY_SRC
+The comment _!to be accounted for in istate in the actual model and bdys etc._ made me thinking a piece of code for the initial conditions was missing and I've copied it `usrdef_istate.F90`
+from Jason's code in MY_SRC
 (https://github.com/NOC-MSM/GCOMS1k/blob/master/MY_SRC_v4.0.4/usrdef_istate.F90)
 
 ### Create new bathy from EMODNET following Met Office procedure (to be finished)
