@@ -1,4 +1,4 @@
-# Download and switch to the WAD branch of the repository: 
+1) Download and switch to the WAD branch of the repository: 
 
 ```
 git clone https://github.com/JMMP-Group/SEVERN-SWOT
@@ -8,7 +8,7 @@ git checkout WAD
 
 Follow the steps from 01 to 02 in this Wiki to create coordinates and bathymetry file.  
 
-### Create WAD compatible bathymetry:
+2) Create WAD compatible bathymetry:
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
 
 In $DOMAIN:
