@@ -1,4 +1,4 @@
-1) Download and switch to the WAD branch of the repository: 
+### Download and switch to the WAD branch of the repository: 
 
 ```
 git clone https://github.com/JMMP-Group/SEVERN-SWOT
@@ -8,7 +8,7 @@ git checkout WAD
 
 Follow the steps from 01 to 02 in this Wiki to create coordinates and bathymetry file.  
 
-2) Create WAD compatible bathymetry:
+### Create WAD compatible bathymetry:
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
 
 In $DOMAIN:
@@ -44,10 +44,16 @@ Two new variables are added: rn_wd_ref_depth and ht_wd. The former is set in the
 
 
 ### Create tidal boundaries
-Follow the steps in 04 in this Wiki   
+Follow the steps in 04 in this Wiki  
 
-### My modifications to the code
+### Run the model
 
+```
+cd SCRIPTS/
+. ./run_barotropicTide_WAD.sh``` 
+
+### My modifications to the code for the domain creation
+Just for clarity, these modifications are included in the WAD branch
 
 In domain.F90 I commented this 2 lines that were giving problems: 
 
@@ -94,11 +100,14 @@ I was not managing to compile with the given domzgr.F90, so what I did is adding
       !2nd step set to 10 any points btwee 0,-10
 ```
 
-The comment _!to be accounted for in istate in the actual model and bdys etc._ made me thinking I'm missing a piece and I've copied from 
+### My modifications to the code for the initial conditions in MY_SRC
+Just for clarity, these modifications are included in the WAD branch. 
+
+The comment _!to be accounted for in istate in the actual model and bdys etc._ made me thinking a piece of code for the initial conditions was missing and I've copied it from: 
 Jason's code the `usrdef_istate.F90` in MY_SRC
 (https://github.com/NOC-MSM/GCOMS1k/blob/master/MY_SRC_v4.0.4/usrdef_istate.F90)
 
-### Create new bathy from EMODNET
+### Create new bathy from EMODNET following Met Office procedure (to be finished)
 ```
 conda install -c conda-forge iris
 pip install dask
@@ -109,15 +118,3 @@ pip install xarray
 ```ncks -d grid_longitude,700,900 -d grid_latitude,350,500 AMM15_ROTATED_CS.nc Severn2.nc```
 
 ```python EMODNET_AMM15_CUBE.py -a /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/Severn2.nc -c /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/ -o ./```
-
-Alternative: 
-- create the EMODNET bathymetry in Matlab on livljobs (interpolation and smoothing)
-- transfer to ARCHER2
-
-```
-ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc
-mv tmp.nc ../BUILD_CFG/DOMAIN/bathy_meter.nc
-cd SCRIPTS/
-. ./make_domain_cfg.sh
-cd SCRIPTS/
-. ./run_barotropicTide_WAD.sh```
