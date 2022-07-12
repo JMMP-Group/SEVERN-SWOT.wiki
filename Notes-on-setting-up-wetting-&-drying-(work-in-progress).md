@@ -8,7 +8,7 @@ git checkout WAD
 
 Follow the steps from 01 to 02 in this Wiki to create coordinates and bathymetry file.  
 
-### Create bathymetry: 
+### Create WAD compatible bathymetry
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
 
 In $DOMAIN:
