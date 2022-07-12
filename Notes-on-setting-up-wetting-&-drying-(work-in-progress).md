@@ -51,7 +51,9 @@ Follow the steps in [04. Make tidal boundary conditions](https://github.com/JMMP
 In SCRIPTS run:
 
 ```
-. ./run_barotropicTide_WAD.sh``` 
+. ./run_barotropicTide_WAD.sh
+``` 
+
 
 ### My modifications to the code for the domain creation
 Just for clarity, these modifications are included in the WAD branch
