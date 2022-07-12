@@ -41,6 +41,11 @@ In SCRIPTS run:
 
 Two new variables are added: rn_wd_ref_depth and ht_wd. The former is set in the namelist file in $DOMAIN.
 
+
+
+### Create tidal boundaries
+Follow the steps in 03 in this Wiki   
+
 ### My modifications to the code
 
 
