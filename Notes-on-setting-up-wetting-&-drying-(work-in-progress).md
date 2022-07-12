@@ -1,4 +1,12 @@
-Follow the steps from 01 to 05 in this Wiki to check the model runs unforced and with tide only forcing. 
+Download and switch to WAD branch of the repository: 
+
+```
+git clone https://github.com/JMMP-Group/SEVERN-SWOT
+cd SEVERN-SWOT
+git checkout WAD
+```
+
+Follow the steps from 01 to 02 in this Wiki to create coordinates & bathymetry files.  
 
 For wetting & drying we recommend using the EMODnet bathymetry as detailed later in this page.
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
