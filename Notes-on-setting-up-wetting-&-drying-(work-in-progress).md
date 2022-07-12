@@ -1,4 +1,4 @@
-Download and switch to WAD branch of the repository: 
+Download and switch to the WAD branch of the repository: 
 
 ```
 git clone https://github.com/JMMP-Group/SEVERN-SWOT
