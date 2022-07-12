@@ -9,14 +9,14 @@ git checkout WAD
 Follow the steps from [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS) to [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file) in this Wiki to create coordinates and bathymetry files.  
 
 ### Create WAD compatible bathymetry:
-If you wish to use the GEBCO bathymetry previously created for testing purposes, the land values need to be changed to -9999.99
+The GEBCO bathymetry would require further processing (the model is unstable).
+However, if you wish to use the GEBCO bathymetry previously created just for testing purposes, the land values need to be changed to -9999.99
 
 In $DOMAIN:
 `ncap2 -s 'where(Bathymetry == 0) Bathymetry=-9999.99' bathy_meter.nc tmp1.nc`
 
 `mv tmp1.nc bathy_meter.nc`
 
-However the GEBCO bathymetry would require further processing (the model is unstable).
 For wetting & drying we recommend using the EMODnet bathymetry. 
 This process is not tidy yet: 
 - transfer the GEBCO bathy file (this serves only as a template) to one of the livljobs servers, together with the EMODnet bathymetry file downloaded from the EMODnet website.  
