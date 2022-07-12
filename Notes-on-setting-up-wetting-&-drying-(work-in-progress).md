@@ -48,8 +48,9 @@ Follow the steps in 04 in this Wiki
 
 ### Run the model
 
+In SCRIPTS run:
+
 ```
-cd SCRIPTS/
 . ./run_barotropicTide_WAD.sh``` 
 
 ### My modifications to the code for the domain creation
