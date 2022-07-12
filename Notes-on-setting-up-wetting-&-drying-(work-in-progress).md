@@ -6,7 +6,7 @@ cd SEVERN-SWOT
 git checkout WAD
 ```
 
-Follow the steps from 01 to 02 in this Wiki to create coordinates and bathymetry file.  
+Follow the steps from [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS) to [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file) in this Wiki to create coordinates and bathymetry file.  
 
 ### Create WAD compatible bathymetry:
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
@@ -44,7 +44,7 @@ Two new variables are added: rn_wd_ref_depth and ht_wd. The former is set in the
 
 
 ### Create tidal boundaries
-Follow the steps in 04 in this Wiki  
+Follow the steps in [04. Make tidal boundary conditions](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/04.-Make-tidal-boundary-conditions) in this Wiki  
 
 ### Run the model
 
