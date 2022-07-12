@@ -6,7 +6,7 @@ cd SEVERN-SWOT
 git checkout WAD
 ```
 
-Follow the steps from 01 to 02 in this Wiki to create coordinates & bathymetry files.  
+Follow the steps from 01 to 02 in this Wiki to create coordinates, bathymetry and domain files.  
 
 For wetting & drying we recommend using the EMODnet bathymetry as detailed later in this page.
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
