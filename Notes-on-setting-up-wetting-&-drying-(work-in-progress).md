@@ -1,6 +1,4 @@
-Follow the steps in [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS)
-and in [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file). 
-And 03 and 04 to be sure the model runs unforced and with tide only forcing. 
+Follow the steps from 01 to 05 in this Wiki to check the model runs unforced and with tide only forcing. 
 
 For wetting & drying we recommend using the EMODnet bathymetry as detailed later in this page.
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
