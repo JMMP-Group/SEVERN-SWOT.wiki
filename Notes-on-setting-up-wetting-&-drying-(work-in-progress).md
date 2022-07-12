@@ -6,15 +6,24 @@ cd SEVERN-SWOT
 git checkout WAD
 ```
 
-Follow the steps from 01 to 02 in this Wiki to create coordinates, bathymetry and domain files.  
+Follow the steps from 01 to 02 in this Wiki to create coordinates and bathymetry file.  
 
-For wetting & drying we recommend using the EMODnet bathymetry as detailed later in this page.
+### Create bathymetry: 
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
 
 In $DOMAIN:
 `ncap2 -s 'where(Bathymetry == 0) Bathymetry=-9999.99' bathy_meter.nc tmp1.nc`
 
 `mv tmp1.nc bathy_meter.nc`
+
+For wetting & drying we recommend using the EMODnet bathymetry. 
+This process is not tidy yet, we transfer the GEBCO bathy to one of the livljobs servers, together with the EMODnet bathymetry file download from the EMODnet website. In Matlab we perform an interpolation and smoothing and an ad hoc post-processing. 
+Then the bathymetry is transferred back to ARCHER2 in DOWNLOADS.
+
+```
+ncflint --fix_rec_crd -w -1.0,0.0 bathy_meter.nc bathy_meter.nc tmp.nc
+mv tmp.nc ../BUILD_CFG/DOMAIN/bathy_meter.nc
+
 
 ### Re-compile modified NEMO tools: 
 From the repository ([https://github.com/JMMP-Group/CO_AMM15](https://github.com/JMMP-Group/CO_AMM15)) I have copied the folder BUILD_CFG/domwad in with the modified .f90 tools routine. It is saved in my $DOMAIN folder (NOTE: I have modified the routines because initially they were not compiling, my changes are listed at the bottom of this page). 
