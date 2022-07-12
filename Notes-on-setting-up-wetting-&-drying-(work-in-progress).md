@@ -6,7 +6,7 @@ cd SEVERN-SWOT
 git checkout WAD
 ```
 
-Follow the steps from [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS) to [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file) in this Wiki to create coordinates and bathymetry file.  
+Follow the steps from [01. Compile NEMO and XIOS](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/01.-Compile-NEMO-and-XIOS) to [02. Build domain configuration file](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/02.-Build-domain-configuration-file) in this Wiki to create coordinates and bathymetry files.  
 
 ### Create WAD compatible bathymetry:
 If you wish to use the GEBCO bathymetry previously created, you then need to change the land values to -9999.99
