@@ -91,6 +91,24 @@ In SCRIPTS run:
 . ./run_barotropicTide_WAD.sh
 ``` 
 
+In the namelist I'm using the following parameters: 
+
+```
+!-----------------------------------------------------------------------
+&namwad        !   Wetting and drying                                   (default F)
+!-----------------------------------------------------------------------
+ln_wd_dl=.true.,
+ln_wd_dl_bc=.true.,
+ln_wd_dl_rmp=.true.,
+ln_wd_il=.false.,
+nn_wdit=200,
+rn_wd_sbcdep=10.0,
+rn_wd_sbcfra=0.95,
+rn_wdld=0.0,
+rn_wdmin0=0.9,
+rn_wdmin1=0.2,
+rn_wdmin2=0.1,
+```
 
 ### My modifications to the code for the domain creation
 Just for clarity, these modifications are included in the WAD branch
