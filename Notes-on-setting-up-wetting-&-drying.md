@@ -40,7 +40,7 @@ Then move into $DOMAIN, I have modified the namelist_cfg to include the changes 
 ```
   rn_sbot_min =  1.0e-5    !  minimum depth of s-bottom surface (>0) (m)
   rn_sbot_max = 10000.0    !  maximum depth of s-bottom surface (= ocean depth) (>0) (m)
-**  rn_hc       =   41.0 **   !  critical depth for transition to stretched coordinates
+  rn_hc       =   41.0   !  critical depth for transition to stretched coordinates
   rn_rmax     =    0.1    !  maximum cut-off r-value allowed (0<r_max<1)
 ```
 
@@ -69,7 +69,7 @@ ppkth2=999999.0,
 ppsur=999999.0,
 rn_bathy=100.0,
 rn_rdt=60.0,
-**rn_wd_ref_depth=10.0,**
+rn_wd_ref_depth=10.0,
 ```
 
 /In SCRIPTS run:
