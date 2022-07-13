@@ -37,9 +37,42 @@ I have modified the make_tools.sh to add a copy of the modified routines before 
 
 Then move into $DOMAIN, I have modified the namelist_cfg to include the changes specified here: [https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki](https://github.com/endaodea/DOMAINCFG_BASED_ON_36_NEMO/wiki), check the changes are there: 
 
+```
+  rn_sbot_min =  1.0e-5    !  minimum depth of s-bottom surface (>0) (m)
+  rn_sbot_max = 10000.0    !  maximum depth of s-bottom surface (= ocean depth) (>0) (m)
+  rn_hc       =   41.0    !  critical depth for transition to stretched coordinates
+  rn_rmax     =    0.1    !  maximum cut-off r-value allowed (0<r_max<1)
+```
 
+```
+!-----------------------------------------------------------------------
+&namdom        !   space and time domain (bathymetry, mesh, timestep)
+!-----------------------------------------------------------------------
+ldbletanh=.false.,
+nn_bathy=1,
+nn_msh=1,
+ppa0=999999.0,
+ppa1=999999.0,
+ppa2=999999.0,
+ppacr=9.0,
+ppacr2=999999.0,
+ppdzmin=6.0,
+ppe1_deg=999999.0,
+ppe1_m=999999.0,
+ppe2_deg=999999.0,
+ppe2_m=999999.0,
+ppglam0=999999.0,
+ppgphi0=999999.0,
+pphmax=5720.0,
+ppkth=23.563,
+ppkth2=999999.0,
+ppsur=999999.0,
+rn_bathy=100.0,
+**rn_rdt=60.0,**
+**rn_wd_ref_depth=10.0,**
+```
 
-In SCRIPTS run:
+/In SCRIPTS run:
 
 `. ./make_domain_cfg.sh`
 
