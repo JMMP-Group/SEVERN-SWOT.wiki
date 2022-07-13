@@ -72,7 +72,7 @@ rn_rdt=60.0,
 rn_wd_ref_depth=10.0,
 ```
 
-/In SCRIPTS run:
+In SCRIPTS run:
 
 `. ./make_domain_cfg.sh`
 
