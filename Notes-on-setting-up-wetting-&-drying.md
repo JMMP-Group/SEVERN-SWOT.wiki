@@ -21,7 +21,7 @@ For wetting & drying we recommend using the EMODnet bathymetry.
 This process is not tidy yet: 
 - transfer the GEBCO bathy file (this serves only as a template) to one of the livljobs servers, together with the EMODnet bathymetry file downloaded from the [EMODnet website](https://portal.emodnet-bathymetry.eu/).  
 - perform in Matlab an interpolation (cubic griddata interpolation), smoothing (shapiro order:2, scheme:2, iteration:2) and an ad hoc masking. 
-- (TO BE DONE - correction for LAT)
+- (TO BE DONE - correction for LAT) EMODnet bathymetry is explicitly quoted as being referenced to Lowest Astronomical Tide (LAT). NOTE. EMODNET and GEBCO data in some regions are basically the same data. Thus it is reasonable to assume that GEBCO must be LAT referenced too. Thus a LAT correction should be applied to GEBCO data too.
 - transfer back the bathymetry file to ARCHER2 in DOWNLOADS.
 
 ```
