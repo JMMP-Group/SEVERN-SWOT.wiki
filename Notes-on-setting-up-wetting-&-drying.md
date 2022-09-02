@@ -111,7 +111,7 @@ In the namelist I'm using the following parameters:
 ```
 
 ### My modifications to the code for the domain creation
-Just for clarity, these modifications are included in the WAD branch
+These modifications are already included in the WAD branch
 
 In domain.F90 I commented this 2 lines that were giving problems: 
 
