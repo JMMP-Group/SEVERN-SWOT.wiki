@@ -159,20 +159,9 @@ I was not managing to compile with the given domzgr.F90, so what I did is adding
 ```
 
 ### My modifications to the code for the initial conditions in MY_SRC
-Just for clarity, these modifications are included in the WAD branch. 
+These modifications are already included in the WAD branch. 
 
 The comment _!to be accounted for in istate in the actual model and bdys etc._ made me thinking a piece of code for the initial conditions was missing and I've copied it `usrdef_istate.F90`
 from Jason's code in MY_SRC
 (https://github.com/NOC-MSM/GCOMS1k/blob/master/MY_SRC_v4.0.4/usrdef_istate.F90)
 
-### Create new bathy from EMODNET following Met Office procedure (to be finished)
-```
-conda install -c conda-forge iris
-pip install dask
-pip install xarray
-```
-
-```python MAKE_EMODNET_CUBE.py -i ../DOWNLOADS/ -o ../DOWNLOADS/```
-```ncks -d grid_longitude,700,900 -d grid_latitude,350,500 AMM15_ROTATED_CS.nc Severn2.nc```
-
-```python EMODNET_AMM15_CUBE.py -a /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/Severn2.nc -c /work/n01/n01/micdom/SEVERN-SWOT-WAD/DOWNLOADS/ -o ./```
