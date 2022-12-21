@@ -1,6 +1,29 @@
 In this case study, we use the Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast data at 1.5 km resolution for the open boundaries. Variables needed and downloadable from [CMEMS AMM15](https://data.marine.copernicus.eu/product/NORTHWESTSHELF_ANALYSIS_FORECAST_PHY_004_013/description) are currents, salinity, temperature and sea surface height. How to build the required coordinates and mask file is described [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-on-downloading-CMEMS-data-for-open-boundaries).
 
-Using python you can generate the coordinates and mask files: 
+Using cdo we post-process the CMEMS raw data, for example:
+
+```
+bdays=27
+days=25
+
+fileSSHqh='metoffice_foam1_amm15_NWS_SSH_b202111'$bdays'_hi202111'$days'.nc'
+fileSSH='metoffice_foam1_amm15_NWS_SSH_b202111'$bdays'_dm202111'$days'.nc'
+
+cdo timmean $fileSSHqh $fileSSH
+
+fileTEM='metoffice_foam1_amm15_NWS_TEM_b202111'$bdays'_dm202111'$days'.nc'
+fileSAL='metoffice_foam1_amm15_NWS_SAL_b202111'$bdays'_dm202111'$days'.nc'
+fileOUT='CMEMS_2021_11_'$days'_download.nc'
+
+
+cdo merge $fileTEM $fileSAL $fileSSH $fileOUT
+
+fileCUR='metoffice_foam1_amm15_NWS_CUR_b202111'$bdays'_dm202111'$days'.nc'
+fileOUTCUR='CMEMS_2021_11_'$days'_download_UV.nc'
+
+cp $fileCUR $fileOUTCUR
+```
+Then using python we generate the coordinates and mask files: 
 
 ```
 module load nco/5.0.5
