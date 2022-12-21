@@ -1,4 +1,4 @@
-In this case study, we use the Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast data at 1.5 km resolution for the open boundaries. Variables needed and downloadable from [CMEMS AMM15](https://data.marine.copernicus.eu/product/NORTHWESTSHELF_ANALYSIS_FORECAST_PHY_004_013/description) are currents, salinity, temperature and sea surface height. How to build the required coordinates and mask file is described [here](https://github.com/JMMP-Group/SEVERN-SWOT/wiki/Notes-on-downloading-CMEMS-data-for-open-boundaries).
+In this case study, we use the Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast data at 1.5 km resolution for the open boundaries. Variables needed and downloadable from [CMEMS AMM15](https://data.marine.copernicus.eu/product/NORTHWESTSHELF_ANALYSIS_FORECAST_PHY_004_013/description) are currents, salinity, temperature and sea surface height. 
 
 Using cdo we post-process the CMEMS raw data, for example:
 
