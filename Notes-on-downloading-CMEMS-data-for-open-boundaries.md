@@ -2,7 +2,7 @@ In this case study, we use the Atlantic - European North West Shelf - Ocean Phys
 
 Using python you can generate the coordinates and mask files: 
 
-``
+```
 module load nco/5.0.5
 ncks -v lon,lat,depth,time CMEMS_2019_08_01_download.nc  tmp1.nc
 ncrename -d time,t -d lat,y -d lon,x tmp1.nc
@@ -29,4 +29,4 @@ ncrename -v so,tmask tmp2.nc
 ncrename -v uo,umask tmp2.nc
 ncrename -v vo,vmask tmp2.nc
 mv tmp2.nc CMEMS_subdomain_mask.nc
-``
+```
