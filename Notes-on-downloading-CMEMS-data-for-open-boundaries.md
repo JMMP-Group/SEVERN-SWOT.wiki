@@ -29,7 +29,7 @@ Then using python we generate the coordinates and mask files:
 
 ```
 module load nco/5.0.5
-ncks -v lon,lat,depth,time CMEMS_2019_08_01_download.nc  tmp1.nc
+ncks -v lon,lat,depth,time CMEMS_2021_11_25_download.nc  tmp1.nc
 ncrename -d time,t -d lat,y -d lon,x tmp1.nc
 ncap2 -O -s 'glamt[t,y,x]=lon' tmp1.nc tmp1.nc
 ncap2 -O -s 'glamu[t,y,x]=lon' tmp1.nc tmp1.nc
@@ -40,8 +40,8 @@ ncap2 -O -s 'gphiv[t,y,x]=lat' tmp1.nc tmp1.nc
 mv tmp1.nc CMEMS_subdomain_coordinates.nc
 
 #create masks that corresponds to the new field
-ncks -v lon,lat,depth,time,so CMEMS_2019_08_01_download.nc tmp2.nc
-ncks -A -v uo,vo CMEMS_2019_08_01_download_UV.nc tmp2.nc
+ncks -v lon,lat,depth,time,so CMEMS_2021_11_25_download.nc tmp2.nc
+ncks -A -v uo,vo CMEMS_2021_11_25_download_UV.nc tmp2.nc
 ncatted -a _FillValue,,d,, tmp2.nc
 ncap2 -O -s 'where(so>0.) so=1' tmp2.nc tmp2.nc
 ncap2 -O -s 'where(so<=0.) so=0' tmp2.nc tmp2.nc
