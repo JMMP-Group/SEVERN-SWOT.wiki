@@ -3,6 +3,8 @@ In this case study, we use the Atlantic - European North West Shelf - Ocean Phys
 Using cdo we post-process the CMEMS raw data, for example:
 
 ```
+module load cdo
+
 bdays=27
 days=25
 
