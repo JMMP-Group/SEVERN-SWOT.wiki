@@ -124,6 +124,7 @@ Scripts to replicate the work on ARCHER2 are in the SCRIPTS directory
 #get master branch
 git clone https://github.com/JMMP-Group/SEVERN-SWOT
 #switch to another branch and check it out into your working directory
+cd SEVERN-SWOT
 git checkout WAD
 #fetch and merge any commits from the tracking remote branch
 git pull https://github.com/JMMP-Group/SEVERN-SWOT.git
